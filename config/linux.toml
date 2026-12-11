@@ -1,0 +1,8 @@
+[bootstrap.packages]
+"dnf:git" = "latest"
+"dnf:openssh-clients" = "latest"
+"dnf:zsh" = "latest"
+"dnf:rsync" = "latest"
+"dnf:curl" = "latest"
+"dnf:jq" = "latest"
+"dnf:podman" = "latest"

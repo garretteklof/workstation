@@ -1,0 +1,19 @@
+[bootstrap.directories]
+"~/💻dev" = {}
+"~/💻dev/⬅️leftside" = {}
+"~/💻dev/🎓tutorials" = {}
+"~/💻dev/🔬homelab" = {}
+"~/💻dev/🪽hermes" = {}
+# Existing local-only repositories; provision paths, not invented origins.
+"~/💻dev/⬅️leftside/2622mo.land" = {}
+"~/💻dev/🔬homelab/immich" = {}
+"~/💻dev/🔬homelab/tv-outpaint" = {}
+"~/💻dev/🔬homelab/workstation" = {}
+
+[bootstrap.repos]
+"~/💻dev/⬅️leftside/LDC" = { url = "git@github.com:leftsideio/LDC.git" }
+"~/💻dev/⬅️leftside/badger-state-timing" = { url = "git@github.com:leftsideio/badger-state-timing.git" }
+"~/💻dev/⬅️leftside/website" = { url = "git@github.com:leftsideio/website.git" }
+"~/💻dev/🔬homelab/lbtv0" = { url = "git@github.com:garretteklof/lbtv0.git" }
+"~/💻dev/🔬homelab/pennygaffe" = { url = "git@github.com:garretteklof/prohibition.git" }
+"~/💻dev/🪽hermes/footon" = { url = "git@github.com:garretteklof/footon.git" }

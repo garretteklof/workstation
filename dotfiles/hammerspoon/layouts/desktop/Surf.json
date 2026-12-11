@@ -1,0 +1,32 @@
+[
+  {
+    "frame" : {
+      "y" : 386,
+      "w" : 1080,
+      "x" : -1080,
+      "h" : 1279
+    },
+    "app" : "ChatGPT",
+    "screen" : "LG HDR 4K (1)"
+  },
+  {
+    "frame" : {
+      "y" : 30,
+      "w" : 2133,
+      "x" : 534,
+      "h" : 1320
+    },
+    "app" : "Arc",
+    "screen" : "DELL U4021QW"
+  },
+  {
+    "frame" : {
+      "y" : -256,
+      "w" : 1080,
+      "x" : 3200,
+      "h" : 960
+    },
+    "app" : "Mimestream",
+    "screen" : "LG HDR 4K (2)"
+  }
+]

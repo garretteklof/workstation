@@ -1,0 +1,52 @@
+[
+  {
+    "frame" : {
+      "y" : 33,
+      "w" : 865,
+      "x" : 863,
+      "h" : 1084
+    },
+    "app" : "ChatGPT",
+    "screen" : "Built-in Retina Display"
+  },
+  {
+    "frame" : {
+      "y" : -1049,
+      "w" : 1464,
+      "x" : -117,
+      "h" : 1050
+    },
+    "app" : "Arc",
+    "screen" : "LS27D80xE"
+  },
+  {
+    "frame" : {
+      "y" : 33,
+      "w" : 1728,
+      "x" : 0,
+      "h" : 1084
+    },
+    "app" : "Code",
+    "screen" : "Built-in Retina Display"
+  },
+  {
+    "frame" : {
+      "y" : -1011,
+      "w" : 456,
+      "x" : 1348,
+      "h" : 972
+    },
+    "app" : "Simulator",
+    "screen" : "LS27D80xE"
+  },
+  {
+    "frame" : {
+      "y" : 33,
+      "w" : 864,
+      "x" : 0,
+      "h" : 1084
+    },
+    "app" : "Codex",
+    "screen" : "Built-in Retina Display"
+  }
+]

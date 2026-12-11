@@ -1,0 +1,23 @@
+[tools]
+node = "26"
+npm = "12"
+python = "3.14"
+go = "1.26"
+bun = "1.4.5"
+rust = "stable"
+
+# Firebat’s installed COPR build targets Fedora 44.
+starship = { version = "1", os = ["linux"] }
+
+[tools."http:but"]
+version = "0.23.5"
+os = ["linux"]
+bin = "but"
+
+[tools."http:but".platforms.linux-x64]
+url = "https://releases.gitbutler.com/releases/release/0.23.5-3373/linux/x86_64/but"
+checksum = "sha256:5e4c746201121eec3bede41e6540d66f341e3e6d05c7ba0874435dfd7a42224a"
+
+
+[env]
+GIT_OPTIONAL_LOCKS = "0"

@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.AppleDouble
+.sync/
+.syncignore
+mise*.lock
+mise.local.toml
+mise.*.local.toml
+.miserc.local.toml
+.env
+.env.*

@@ -1,0 +1,6 @@
+[bootstrap.packages]
+"brew:libsql/sqld/sqld" = { os = "macos" }
+"brew:openjdk@17" = { os = "macos" }
+"brew:potrace" = { os = "macos" }
+"brew:flac" = { os = "macos" }
+"brew-cask:android-commandlinetools" = { os = "macos" }

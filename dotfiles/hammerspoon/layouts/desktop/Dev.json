@@ -1,0 +1,63 @@
+[
+  {
+    "app": "Ghostty",
+    "screen": "LG HDR 4K (2)",
+    "frame": {
+      "y": 384,
+      "w": 1080,
+      "x": 3200,
+      "h": 640
+    }
+  },
+  {
+    "app": "Crest",
+    "screen": "DELL U4021QW",
+    "frame": {
+      "y": 30,
+      "w": 1600,
+      "x": 0,
+      "h": 1320
+    }
+  },
+  {
+    "app": "Crest",
+    "screen": "DELL U4021QW",
+    "frame": {
+      "y": 30,
+      "w": 1600,
+      "x": 1600,
+      "h": 1320
+    }
+  },
+  {
+    "app": "Crest",
+    "screen": "LG HDR 4K (2)",
+    "frame": {
+      "y": -256,
+      "w": 1080,
+      "x": 3200,
+      "h": 640
+    }
+  },
+  {
+    "app": "Crest",
+    "screen": "LG HDR 4K (2)",
+    "frame": {
+      "y": 1024,
+      "w": 1080,
+      "x": 3200,
+      "h": 640
+    }
+  },
+  {
+    "app": "Zed",
+    "screen": "LG HDR 4K (1)",
+    "project": "~/💻dev",
+    "frame": {
+      "y": -255,
+      "w": 1080,
+      "x": -1080,
+      "h": 1920
+    }
+  }
+]

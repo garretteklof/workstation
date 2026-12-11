@@ -1,0 +1,6 @@
+auto_env = false
+
+[env_sets]
+rashard = ["macos", "rashard"]
+rashan = ["macos", "rashan"]
+firebat = ["linux", "firebat"]

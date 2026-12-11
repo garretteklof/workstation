@@ -1,0 +1,14 @@
+[bootstrap.packages]
+"brew:cmake" = { os = "macos" }
+"brew:fio" = { os = "macos" }
+"brew:gmp" = { os = "macos" }
+"brew:mkvtoolnix" = { os = "macos" }
+"brew:rapid-mlx" = { os = "macos" }
+"brew:smartmontools" = { os = "macos" }
+"brew:testdisk" = { os = "macos" }
+"brew:watchman" = { os = "macos" }
+"brew:zstd" = { os = "macos" }
+"brew:libhdhomerun" = { os = "macos" }
+"brew-cask:momenbasel/phosphor/phosphor" = { os = "macos" }
+"brew-cask:upscayl" = { os = "macos" }
+"brew-cask:vlc" = { os = "macos" }

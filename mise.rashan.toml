@@ -1,0 +1,4 @@
+include = ["config/hosts/rashan.toml"]
+
+[dotfiles]
+"~/.hammerspoon/layouts/laptop/Dev (Emily's).json" = { source = "dotfiles/hammerspoon/layouts/laptop/Dev (Emily's).json", mode = "copy", create_if_missing = true, variants = [{ os = "macos" }] }

@@ -1,0 +1,20 @@
+IgnoreUnknown UseKeychain
+
+Host rashan
+    HostName 100.66.163.41
+    User garretteklof
+
+Host rashard
+    HostName 100.88.159.15
+    User garretteklof
+
+Host firebat
+    HostName 100.102.99.98
+    User grrhett
+
+Host rashard rashan firebat
+    UseKeychain yes
+    AddKeysToAgent yes
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    HashKnownHosts no
