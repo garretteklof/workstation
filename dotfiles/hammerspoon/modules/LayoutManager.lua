@@ -1087,12 +1087,13 @@ local function loadLayout(name)
 
       table.insert(choices, {
         text = base,
-        subText = subText,
+        subText = count == 0 and "Not configured" or subText,
         emoji = emoji,
         value = base,
       })
     end
 
+    table.sort(choices, function(a, b) return a.value < b.value end)
     dialogs.chooser("Load Layout", choices, function(choice)
       if not choice then return end
 
@@ -1129,6 +1130,11 @@ local function loadLayout(name)
 
   if not data then
     Notify.error("⚠️ Failed to read layout: " .. name)
+    return
+  end
+
+  if #data == 0 then
+    Notify.error("Layout not configured")
     return
   end
 
