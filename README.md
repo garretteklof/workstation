@@ -4,7 +4,7 @@ One Mise checkout for Rashard and Rashan (Apple Silicon macOS) and Firebat (Fedo
 
 ## Preview and apply
 
-Install [Mise 2026.12.6 or later](https://mise.jdx.dev/installing-mise.html) before bootstrap. The official standalone installer works on Fedora without a COPR; add `~/.local/bin` to your current `PATH` if you use it. On a Mac, `brew install mise` is an alternative when Homebrew is already present; Mise’s native `brew`/`brew-cask` managers do not require the Homebrew CLI. Put this checkout at `~/💻dev/🔬homelab/workstation`. Run commands from the checkout so Mise reads its `.miserc.toml`. On macOS, have the Xcode Command Line Tools available. Provision GitHub credentials and known-host trust independently before cloning private repositories.
+Install [Mise 2026.12.6 or later](https://mise.jdx.dev/installing-mise.html) before bootstrap using the official standalone installer on all three machines. Mise itself is not managed through Homebrew or DNF. Install or update the standalone binary with `curl -fsSL https://mise.run | sh` and ensure `~/.local/bin` is on your `PATH`. When migrating from Homebrew Mise on macOS, verify `~/.local/bin/mise --version` before running `brew uninstall mise`, then start a new shell and run `mise reshim` and `mise doctor`. Existing Mise configuration and installed tools are retained. Mise’s native `brew`/`brew-cask` managers do not require the Homebrew CLI. Put this checkout at `~/💻dev/🔬homelab/workstation`. Run commands from the checkout so Mise reads its `.miserc.toml`. On macOS, have the Xcode Command Line Tools available. Provision GitHub credentials and known-host trust independently before cloning private repositories.
 
 ```sh
 cd ~/💻dev/🔬homelab/workstation
