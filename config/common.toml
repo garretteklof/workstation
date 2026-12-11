@@ -18,6 +18,8 @@ bin = "but"
 url = "https://releases.gitbutler.com/releases/release/0.23.5-3373/linux/x86_64/but"
 checksum = "sha256:5e4c746201121eec3bede41e6540d66f341e3e6d05c7ba0874435dfd7a42224a"
 
-
 [env]
 GIT_OPTIONAL_LOCKS = "0"
+
+[settings]
+activate_aggressive = true
