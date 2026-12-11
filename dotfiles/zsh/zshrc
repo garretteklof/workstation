@@ -1,5 +1,4 @@
 export PATH="$HOME/.local/bin:$PATH"
-export GIT_OPTIONAL_LOCKS=0
 
 if [[ $OSTYPE == darwin* ]]; then
   path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
@@ -12,6 +11,7 @@ if [[ $OSTYPE == darwin* ]]; then
 fi
 typeset -U path
 
+export MISE_ACTIVATE_AGGRESSIVE=1
 if command -v mise >/dev/null 2>&1; then
   eval "$(mise activate zsh)"
 fi
