@@ -7,7 +7,6 @@
 "brew:herdr" = { os = "macos" }
 "brew:imagemagick" = { os = "macos" }
 "brew:libyaml" = { os = "macos" }
-"brew:mise" = { os = "macos" }
 "brew:openssl@3" = { os = "macos" }
 "brew:readline" = { os = "macos" }
 "brew:ripgrep" = { os = "macos" }
