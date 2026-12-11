@@ -1,6 +1,1 @@
 include = ["config/hosts/rashard.toml"]
-
-[dotfiles]
-"~/.hammerspoon/layouts/desktop/Dev.json" = { source = "dotfiles/hammerspoon/layouts/desktop/Dev.json", mode = "copy", create_if_missing = true, variants = [{ os = "macos" }] }
-"~/.hammerspoon/layouts/desktop/Plan.json" = { source = "dotfiles/hammerspoon/layouts/desktop/Plan.json", mode = "copy", create_if_missing = true, variants = [{ os = "macos" }] }
-"~/.hammerspoon/layouts/desktop/Surf.json" = { source = "dotfiles/hammerspoon/layouts/desktop/Surf.json", mode = "copy", create_if_missing = true, variants = [{ os = "macos" }] }

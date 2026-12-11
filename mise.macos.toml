@@ -3,12 +3,10 @@ include = ["config/macos.toml"]
 # Do not repoint children of a legacy directory symlink.
 [bootstrap.hooks]
 pre-dotfiles = '''
-for dir in "$HOME/.hammerspoon" "$HOME/.hammerspoon/layouts" "$HOME/.hammerspoon/layouts/desktop" "$HOME/.hammerspoon/layouts/laptop"; do
-  if [ -L "$dir" ]; then
-    printf '%s\n' 'Back up and replace the ~/.hammerspoon symlink (or linked layout directory) before applying dotfiles.' >&2
-    exit 1
-  fi
-done
+if [ -L "$HOME/.hammerspoon" ]; then
+  printf '%s\n' 'Back up and replace the ~/.hammerspoon symlink before applying dotfiles.' >&2
+  exit 1
+fi
 '''
 
 [dotfiles]
@@ -16,3 +14,4 @@ done
 "~/.hammerspoon/modules" = { source = "dotfiles/hammerspoon/modules", variants = [{ os = "macos" }] }
 "~/.hammerspoon/utils" = { source = "dotfiles/hammerspoon/utils", variants = [{ os = "macos" }] }
 "~/.hammerspoon/assets" = { source = "dotfiles/hammerspoon/assets", variants = [{ os = "macos" }] }
+"~/.hammerspoon/layouts" = { source = "dotfiles/hammerspoon/layouts", variants = [{ os = "macos" }] }

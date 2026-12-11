@@ -6,6 +6,7 @@ import {
   mkdtempSync,
   readFileSync,
   realpathSync,
+  renameSync,
   rmSync,
   statSync,
   symlinkSync,
@@ -165,20 +166,35 @@ test.skipIf(process.platform !== "darwin")(
     }),
 );
 
-test.skipIf(process.platform !== "darwin")(
-  "Rashan seeds only laptop layouts and does not overwrite an edited layout",
-  () =>
-    isolated((home) => {
-      const hammerspoon = join(home, ".hammerspoon");
-      const layout = join(hammerspoon, "layouts/laptop/Dev (Emily's).json");
-      const apply = () => mise(home, "-E", "rashan", "dotfiles", "apply");
-      const first = apply();
-      expect(first.code, first.output).toBe(0);
-      expect(JSON.parse(readFileSync(layout, "utf8"))).not.toHaveLength(0);
-      expect(existsSync(join(hammerspoon, "layouts/desktop"))).toBe(false);
-      writeFileSync(layout, "[]\n");
-      const again = apply();
-      expect(again.code, again.output).toBe(0);
-      expect(readFileSync(layout, "utf8")).toBe("[]\n");
-    }),
-);
+for (const host of ["rashard", "rashan"]) {
+  test.skipIf(process.platform !== "darwin")(
+    `${host}: link both layout profiles after the real directory is backed up`,
+    () =>
+      isolated((home) => {
+        const target = join(home, ".hammerspoon/layouts");
+        const backup = join(home, "layouts-backup");
+        const source = join(root, "dotfiles/hammerspoon/layouts");
+        const local = "[{\"app\":\"Saved Window\"}]\n";
+        mkdirSync(join(target, "desktop"), { recursive: true });
+        writeFileSync(join(target, "desktop/Dev.json"), local);
+        const apply = () => mise(home, "-E", host, "dotfiles", "apply", target);
+        const conflict = apply();
+        expect(conflict.code, conflict.output).not.toBe(0);
+        expect(readFileSync(join(target, "desktop/Dev.json"), "utf8")).toBe(local);
+        renameSync(target, backup);
+        for (let i = 0; i < 2; i++) {
+          const result = apply();
+          expect(result.code, result.output).toBe(0);
+          expect(lstatSync(target).isSymbolicLink()).toBe(true);
+          expect(realpathSync(target)).toBe(realpathSync(source));
+        }
+        expect(readFileSync(join(backup, "desktop/Dev.json"), "utf8")).toBe(local);
+        for (const path of ["desktop/Dev.json", "laptop/Dev (Emily's).json"]) {
+          expect(JSON.parse(readFileSync(join(target, path), "utf8"))).not.toHaveLength(0);
+        }
+        for (const name of ["Plan", "Surf"]) {
+          expect(JSON.parse(readFileSync(join(target, `desktop/${name}.json`), "utf8"))).toEqual([]);
+        }
+      }),
+  );
+}
