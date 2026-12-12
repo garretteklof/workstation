@@ -60,7 +60,18 @@ function mise(home: string, ...args: string[]) {
 }
 
 for (const host of ["rashard", "rashan", "firebat"]) {
-  test(`${host}: exact development hierarchy and remotes, without cloning`, () =>
+  test(`${host}: native Mise config discovery`, () =>
+    isolated((home) => {
+      const { code, output } = mise(home, "-E", host, "config", "ls", "--no-header");
+      expect(code, output).toBe(0);
+      expect(output).toContain("/mise/config.toml");
+      expect(output).toContain(`/mise/config.${host}.toml`);
+      expect(output).toContain(`/mise/config.${host === "firebat" ? "linux" : "macos"}.toml`);
+      expect(output).not.toContain("/mise.toml");
+      expect(output).not.toContain("/config/hosts/");
+    }));
+
+  test(`${host}: full bootstrap preview preserves repository inventory without writes`, () =>
     isolated((home) => {
       const base = join(home, "💻dev");
       const { code, output } = mise(
@@ -68,8 +79,6 @@ for (const host of ["rashard", "rashan", "firebat"]) {
         "-E",
         host,
         "bootstrap",
-        "--only",
-        "files,repos",
         "--dry-run",
       );
       expect(code, output).toBe(0);
@@ -91,6 +100,7 @@ for (const host of ["rashard", "rashan", "firebat"]) {
           .sort(),
       );
       expect(existsSync(base)).toBe(false);
+      expect(existsSync(join(home, ".zshrc"))).toBe(false);
     }));
 }
 
@@ -146,7 +156,7 @@ test("deploying shared tools leaves personal global Mise config alone", () =>
     expect(readFileSync(personal, "utf8")).toBe(local);
     expect(lstatSync(managed).isFile()).toBe(true);
     expect(readFileSync(managed, "utf8")).toBe(
-      readFileSync(join(root, "config/common.toml"), "utf8"),
+      readFileSync(join(root, "mise/common.toml"), "utf8"),
     );
   }));
 
