@@ -5,12 +5,14 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   realpathSync,
   renameSync,
   rmSync,
   statSync,
   symlinkSync,
   writeFileSync,
+  chmodSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -208,3 +210,88 @@ for (const host of ["rashard", "rashan"]) {
       }),
   );
 }
+
+test(
+  "firewall task converges scoped FedoraServer LAN rules idempotently without container restarts",
+  () =>
+    isolated((home) => {
+      const bin = join(home, "bin");
+      const state = join(home, "state");
+      const permanent = join(state, "permanent");
+      const runtime = join(state, "runtime");
+      const log = join(home, "firewall.log");
+      mkdirSync(bin);
+      mkdirSync(permanent, { recursive: true });
+      mkdirSync(runtime);
+      // Simulate a broad pre-existing port allow that must be reconciled.
+      writeFileSync(join(permanent, "port-9191_tcp"), "9191/tcp\n");
+      const sudo = join(bin, "sudo");
+      writeFileSync(sudo, "#!/bin/sh\nexec \"$@\"\n", { mode: 0o755 });
+      chmodSync(sudo, 0o755);
+      const firewall = join(bin, "firewall-cmd");
+      const fakeFirewall = `#!/bin/sh
+printf '%s\\n' "$*" >> "$FW_LOG"
+case " $* " in *" --get-active-zones "*)
+  echo "FedoraServer (default)"; echo "  interfaces: eno1"; exit 0;;
+esac
+permanent=0
+case " $* " in *" --permanent "*) permanent=1;; esac
+dir="$FW_STATE/runtime"; [ "$permanent" = 1 ] && dir="$FW_STATE/permanent"
+for arg in "$@"; do
+  case "$arg" in
+    --zone=*) : ;;
+    --query-port=*)
+      p=\${arg#--query-port=}; [ -f "$dir/port-$(printf %s "$p" | tr '/' '_')" ] && exit 0 || exit 1;;
+    --remove-port=*)
+      p=\${arg#--remove-port=}; rm -f "$dir/port-$(printf %s "$p" | tr '/' '_')"; exit 0;;
+    --query-rich-rule=*)
+      r=\${arg#--query-rich-rule=}; f="$dir/rule-$(printf %s "$r" | cksum | awk '{print $1}')"; [ -f "$f" ] && exit 0 || exit 1;;
+    --add-rich-rule=*)
+      r=\${arg#--add-rich-rule=}; f="$dir/rule-$(printf %s "$r" | cksum | awk '{print $1}')"; printf '%s\\n' "$r" > "$f"; exit 0;;
+  esac
+done
+case " $* " in *" --reload "*)
+  rm -rf "$FW_STATE/runtime"; cp -r "$FW_STATE/permanent" "$FW_STATE/runtime"; exit 0;;
+esac
+exit 0
+`;
+      writeFileSync(firewall, fakeFirewall, { mode: 0o755 });
+      chmodSync(firewall, 0o755);
+      const run = () => {
+        const result = Bun.spawnSync({
+          cmd: ["bash", join(root, "tasks/firewall")],
+          env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, FW_LOG: log, FW_STATE: state },
+        });
+        expect(result.exitCode, result.stderr.toString()).toBe(0);
+      };
+      run();
+      const first = readFileSync(log, "utf8").trim().split("\n");
+      expect(first.filter((line) => line.includes("--reload"))).toHaveLength(1);
+      expect(first.filter((line) => line.includes("--add-rich-rule")).length).toBe(3);
+      expect(first.some((line) => line.includes("--remove-port=9191/tcp"))).toBe(true);
+      expect(first.some((line) => line.includes("--add-rich-rule") && line.includes('port="9191"'))).toBe(true);
+      expect(first.some((line) => line.includes('port="8096"'))).toBe(true);
+      expect(first.some((line) => line.includes('port="8789"'))).toBe(true);
+      expect(first.some((line) => line.includes('port="5523"'))).toBe(false);
+      expect(first.filter((line) => line.includes("--add-rich-rule") && line.includes('source address="192.168.1.0/24"')).length).toBe(3);
+      expect(readFileSync(log, "utf8")).not.toMatch(/podman|systemctl/);
+      const before = readFileSync(log, "utf8");
+      run();
+      const second = readFileSync(log, "utf8").slice(before.length);
+      expect(second).not.toContain("--add-rich-rule");
+      expect(second).not.toContain("--reload");
+      // Runtime drift is repaired by a reload without rewriting permanent rules.
+      const runtimeDir = join(state, "runtime");
+      const runtimeFiles = readdirSync(runtimeDir);
+      for (const name of runtimeFiles) {
+        expect(readFileSync(join(runtimeDir, name), "utf8")).toContain('source address="192.168.1.0/24"');
+      }
+      rmSync(join(runtimeDir, runtimeFiles[0]!));
+      const beforeDrift = readFileSync(log, "utf8");
+      run();
+      const drift = readFileSync(log, "utf8").slice(beforeDrift.length);
+      expect(drift).toContain("--reload");
+      expect(drift).not.toContain("--add-rich-rule");
+      expect(readFileSync(join(runtimeDir, runtimeFiles[0]!), "utf8")).toContain('source address="192.168.1.0/24"');
+    }),
+);
