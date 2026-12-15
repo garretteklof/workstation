@@ -7,7 +7,12 @@ source_cidr="${LAN_SOURCE_CIDR:-192.168.1.0/24}"
 ports=(9191 8096 8789)
 changed=0
 
-fw() { sudo firewall-cmd "$@"; }
+if ! sudo -n -v 2>/dev/null; then
+  echo "Sudo authentication required. Run 'sudo -v' in an interactive terminal, then rerun 'mise -E firebat firewall'." >&2
+  exit 1
+fi
+
+fw() { sudo -n firewall-cmd "$@"; }
 
 fw --get-active-zones | grep -Eq "^${zone}([[:space:]]|$)" || {
   echo "firewalld zone ${zone} is not active" >&2

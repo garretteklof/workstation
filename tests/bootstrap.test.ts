@@ -211,6 +211,39 @@ for (const host of ["rashard", "rashan"]) {
   );
 }
 
+test("firewall task fails immediately with sudo authentication instructions", () =>
+  isolated((home) => {
+    const bin = join(home, "bin");
+    const log = join(home, "firewall.log");
+    mkdirSync(bin);
+    const sudo = join(bin, "sudo");
+    writeFileSync(
+      sudo,
+      `#!/bin/sh
+if [ "$1" = "-n" ] && [ "$2" = "-v" ]; then exit 1; fi
+exit 0
+`,
+      { mode: 0o755 },
+    );
+    chmodSync(sudo, 0o755);
+    const firewall = join(bin, "firewall-cmd");
+    writeFileSync(firewall, `#!/bin/sh
+echo called >> "$FIREWALL_LOG"
+exit 0
+`, { mode: 0o755 });
+    chmodSync(firewall, 0o755);
+
+    const result = Bun.spawnSync({
+      cmd: ["bash", join(root, "tasks/firewall")],
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, FIREWALL_LOG: log },
+    });
+    expect(result.exitCode).not.toBe(0);
+    expect(result.stderr.toString()).toContain("sudo -v");
+    expect(result.stderr.toString()).toContain("mise -E firebat firewall");
+    expect(existsSync(log)).toBe(false);
+  }),
+);
+
 test(
   "firewall task converges scoped FedoraServer LAN rules idempotently without container restarts",
   () =>
@@ -226,7 +259,15 @@ test(
       // Simulate a broad pre-existing port allow that must be reconciled.
       writeFileSync(join(permanent, "port-9191_tcp"), "9191/tcp\n");
       const sudo = join(bin, "sudo");
-      writeFileSync(sudo, "#!/bin/sh\nexec \"$@\"\n", { mode: 0o755 });
+      writeFileSync(
+        sudo,
+        `#!/bin/sh
+if [ "$1" = "-n" ] && [ "$2" = "-v" ]; then exit "\${SUDO_AUTH_STATUS:-0}"; fi
+[ "$1" = "-n" ] && shift
+exec "$@"
+`,
+        { mode: 0o755 },
+      );
       chmodSync(sudo, 0o755);
       const firewall = join(bin, "firewall-cmd");
       const fakeFirewall = `#!/bin/sh
