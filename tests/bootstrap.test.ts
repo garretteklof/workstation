@@ -314,6 +314,7 @@ case " $* " in *" --reload "*)
 esac
 exit 0
 `;
+
 		writeFileSync(firewall, fakeFirewall, { mode: 0o755 });
 		chmodSync(firewall, 0o755);
 		const run = () => {
@@ -362,18 +363,21 @@ exit 0
 		// Runtime drift is repaired by a reload without rewriting permanent rules.
 		const runtimeDir = join(state, "runtime");
 		const runtimeFiles = readdirSync(runtimeDir);
+		const runtimeFile = runtimeFiles[0];
+		if (!runtimeFile)
+			throw new Error("Expected a runtime rule file after firewall setup");
 		for (const name of runtimeFiles) {
 			expect(readFileSync(join(runtimeDir, name), "utf8")).toContain(
 				'source address="192.168.1.0/24"',
 			);
 		}
-		rmSync(join(runtimeDir, runtimeFiles[0]!));
+		rmSync(join(runtimeDir, runtimeFile));
 		const beforeDrift = readFileSync(log, "utf8");
 		run();
 		const drift = readFileSync(log, "utf8").slice(beforeDrift.length);
 		expect(drift).toContain("--reload");
 		expect(drift).not.toContain("--add-rich-rule");
-		expect(readFileSync(join(runtimeDir, runtimeFiles[0]!), "utf8")).toContain(
+		expect(readFileSync(join(runtimeDir, runtimeFile), "utf8")).toContain(
 			'source address="192.168.1.0/24"',
 		);
 	}));

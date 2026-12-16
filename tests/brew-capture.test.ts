@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { capture } from "../dotfiles/zsh/homebrew/  4capture";
+import { capture } from "../dotfiles/zsh/homebrew/capture";
 
 function fixture(fn: (root: string, brew: string) => void) {
 	const root = mkdtempSync(join(tmpdir(), "brew-capture-"));

@@ -65,7 +65,9 @@ export function capture(
 	const paths = ["macos", "rashard", "rashan"].map((h) =>
 		resolve(root, `mise/config.${h}.toml`),
 	);
-	const target = paths[local ? (host === "rashard" ? 1 : 2) : 0]!;
+	const target = paths[local ? (host === "rashard" ? 1 : 2) : 0];
+	if (!target)
+		fail(`No package configuration found for workstation host: ${host}.`);
 	const lock = resolve(root, "mise/.brew-capture.lock");
 	mkdirSync(lock); // Fail closed on simultaneous edits by another wrapper.
 	try {
@@ -85,9 +87,9 @@ export function capture(
 					(c) => `brew-cask:${c.full_token || c.token}`,
 				),
 			];
-			if (candidates.length !== 1)
+			const key = candidates[0];
+			if (!key)
 				fail(`Cannot resolve ${name} uniquely; specify --formula or --cask.`);
-			const key = candidates[0]!;
 			if (!/^(brew|brew-cask):[A-Za-z0-9+_.@/-]+$/.test(key))
 				fail(`Unexpected package identifier: ${key}`);
 			for (const [p, content] of originals) {
@@ -103,7 +105,9 @@ export function capture(
 			}
 			entries.push(key);
 		}
-		const original = originals.get(target)!;
+		const original = originals.get(target);
+		if (original === undefined)
+			fail(`No original package configuration found for ${target}.`);
 		const header = /^\[bootstrap\.packages\][ \t]*$/m;
 		if (!header.test(original)) fail("Package table missing.");
 		const additions = [...new Set(entries)].filter(
