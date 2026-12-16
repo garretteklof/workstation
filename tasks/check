@@ -2,5 +2,6 @@
 #MISE description="Check types and run isolated workstation tests"
 set -euo pipefail
 bun install --frozen-lockfile
+bun biome ci .
 bun run typecheck
 bun test

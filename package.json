@@ -1,14 +1,15 @@
 {
-  "name": "workstation",
-  "private": true,
-  "type": "module",
-  "packageManager": "bun@1.4.5",
-  "scripts": {
-    "test": "bun test",
-    "typecheck": "tsc --noEmit"
-  },
-  "devDependencies": {
-    "@types/bun": "1.4.5",
-    "typescript": "6.0.3"
-  }
+	"name": "workstation",
+	"private": true,
+	"type": "module",
+	"packageManager": "bun@1.4.5",
+	"scripts": {
+		"test": "bun test",
+		"typecheck": "tsc --noEmit"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@types/bun": "1.4.5",
+		"typescript": "6.0.3"
+	}
 }

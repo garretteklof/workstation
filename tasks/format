@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Format code and apply safe lint fixes"
+set -euo pipefail
+
+bun biome check --write .
