@@ -9,3 +9,7 @@ mise.*.local.toml
 .miserc.local.toml
 .env
 .env.*
+
+# Transient package capture files
+mise/.brew-capture.lock/
+mise/config.*.toml.capture-*

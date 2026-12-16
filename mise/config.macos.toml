@@ -1,4 +1,5 @@
 [bootstrap.packages]
+"brew:mole" = { os = "macos" }
 "brew:caddy" = { os = "macos" }
 "brew:cocoapods" = { os = "macos" }
 "brew:fastlane" = { os = "macos" }

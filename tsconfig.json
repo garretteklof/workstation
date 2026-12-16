@@ -8,5 +8,5 @@
     "noEmit": true,
     "types": ["bun"]
   },
-  "include": ["tests/**/*.ts"]
+  "include": ["tests/**/*.ts", "dotfiles/zsh/**/*.ts"]
 }

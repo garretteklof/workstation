@@ -1,124 +1,14 @@
-export PATH="$HOME/.local/bin:$PATH"
+# Resolve the Mise-managed symlink to this checkout.
+typeset -g WORKSTATION_ZSH_DIR="${${(%):-%N}:A:h}"
+
+source "$WORKSTATION_ZSH_DIR/environment.zsh"
+source "$WORKSTATION_ZSH_DIR/aliases.zsh"
+source "$WORKSTATION_ZSH_DIR/functions.zsh"
 
 if [[ $OSTYPE == darwin* ]]; then
-  path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
-  export EDITOR="zed --wait"
-  export VISUAL="$EDITOR"
-  export PNPM_HOME="$HOME/Library/pnpm"
-  path=("$PNPM_HOME/bin" $path)
-  alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
-  alias showHiddenFiles="show_hidden_files"
-fi
-typeset -U path
-
-export MISE_ACTIVATE_AGGRESSIVE=1
-if command -v mise >/dev/null 2>&1; then
-  eval "$(mise activate zsh)"
+  source "$WORKSTATION_ZSH_DIR/macos.zsh"
+  source "$WORKSTATION_ZSH_DIR/homebrew/init.zsh"
 fi
 
-alias ..="cd .."
-alias ...="cd ../.."
-alias ....="cd ../../.."
-alias killport="kill_port"
-
-unsetopt interactive_comments
-alias '#tv=lbtv'
-
-# Kill processes listening on a port
-kill_port() {
-  local port=${1:?"Port was not specified."}
-  local -a pids
-
-  pids=("${(@f)$(lsof -ti:"$port")}")
-
-  if [[ -n "${pids[1]}" ]]; then
-    kill "${pids[@]}"
-  else
-    echo "No processes found on port $port."
-  fi
-}
-
-if [[ $OSTYPE == darwin* ]]; then
-  # Toggle hidden files in Finder
-  show_hidden_files() {
-    local bool=${1:?"Specify true/false"}
-
-    if [[ "$bool" != true && "$bool" != false ]]; then
-      echo "Specify true or false."
-      return 1
-    fi
-
-    defaults write com.apple.finder AppleShowAllFiles -bool "$bool"
-    killall Finder
-  }
-
-  # Open a remote Firebat project in Zed
-  zed@firebat() {
-    local remote_path="${1:-$HOME/}"
-    local remote_home="/home/grrhett"
-
-    if [[ "$remote_path" == "$HOME"/* ]]; then
-      remote_path="$remote_home/${remote_path#"$HOME"/}"
-    elif [[ "$remote_path" == "~/"* ]]; then
-      remote_path="$remote_home/${remote_path#\~/}"
-    elif [[ "$remote_path" != /* ]]; then
-      remote_path="$remote_home/$remote_path"
-    fi
-
-    command zed "ssh://grrhett@firebat$remote_path"
-  }
-
-  # Copy recent Herdr terminal output
-  clip() {
-    if [[ -z "$HERDR_PANE_ID" ]]; then
-      echo "Not running inside a Herdr pane."
-      return 1
-    fi
-
-    herdr pane read "$HERDR_PANE_ID" \
-      --source recent-unwrapped \
-      --lines "${1:-500}" | pbcopy
-  }
-fi
-
-# Keyboard shortcut reference
-keys() {
-  cat <<'EOF'
-  COMMAND-LINE EDITING
-  ────────────────────────────────────
-  Ctrl + A       Beginning of command
-  Ctrl + E       End of command
-  Option + ←     Backward one word
-  Option + →     Forward one word
-  Ctrl + W       Delete previous word
-  Ctrl + K       Delete to end of line
-  Ctrl + U       Delete to beginning
-  Ctrl + R       Search command history
-  Cmd + V        Paste (Ghostty)
-
-  HERDR
-  ────────────────────────────────────
-  Ctrl + B, C    New tab
-  Ctrl + B, V    Split pane right
-  Ctrl + B, W    Navigate workspaces
-  Ctrl + B, Q    Detach (keep running)
-  Ctrl + B, ?    Show all Herdr shortcuts
-EOF
-}
-
-# Starship
-export STARSHIP_CONFIG="$HOME/.config/starship/config.toml"
-
-if command -v starship >/dev/null 2>&1; then
-  eval "$(starship init zsh)"
-fi
-
-# Autosuggestions
-if [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
-  source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-fi
-
-# Syntax highlighting (load last)
-if [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
+# Keep syntax highlighting last.
+source "$WORKSTATION_ZSH_DIR/plugins.zsh"
