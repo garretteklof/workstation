@@ -145,7 +145,7 @@ export function capture(
 }
 if (import.meta.main)
 	try {
-		capture(resolve(import.meta.dir, "../.."), process.argv.slice(2));
+		capture(resolve(import.meta.dir, "../../.."), process.argv.slice(2));
 	} catch (error) {
 		console.error(
 			`brew capture: ${error instanceof Error ? error.message : String(error)}`,
