@@ -3,17 +3,15 @@
 "~/💻dev/⬅️leftside" = {}
 "~/💻dev/🎓tutorials" = {}
 "~/💻dev/🔬homelab" = {}
-"~/💻dev/🪽hermes" = {}
 
 # Local-only projects
 "~/💻dev/⬅️leftside/2622mo.land" = {}
-"~/💻dev/🔬homelab/tv-outpaint" = {}
 
 [bootstrap.repos]
 "~/💻dev/⬅️leftside/LDC" = { url = "git@github.com:leftsideio/LDC.git" }
 "~/💻dev/⬅️leftside/badger-state-timing" = { url = "git@github.com:leftsideio/badger-state-timing.git" }
 "~/💻dev/⬅️leftside/website" = { url = "git@github.com:leftsideio/website.git" }
 "~/💻dev/🔬homelab/lbtv0" = { url = "git@github.com:garretteklof/lbtv0.git" }
-"~/💻dev/🔬homelab/pennygaffe" = { url = "git@github.com:garretteklof/prohibition.git" }
+"~/💻dev/🔬homelab/homegrown" = { url = "rashard:/Users/garretteklof/git/homegrown.git" }
+"~/💻dev/🔬homelab/footon" = { url = "git@github.com:garretteklof/footon.git" }
 "~/💻dev/🔬homelab/workstation" = { url = "git@github.com:garretteklof/workstation.git" }
-"~/💻dev/🪽hermes/footon" = { url = "git@github.com:garretteklof/footon.git" }
